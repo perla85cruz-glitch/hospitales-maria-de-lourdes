@@ -1,0 +1,370 @@
+<html>
+<head>
+<title>Hospital Maria de Lourdes</title>
+
+<style>
+body {
+    background-color:#f4fafc;
+    margin: 0;
+    padding: 0;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+.header-fijo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #f4fafc;
+}
+
+body{
+    padding-top: 220px; 
+}
+
+.logo{
+    width:100%;
+    height: 130px;
+    object-fit:cover;
+}
+
+.linea{
+    width:100%;
+    height:15px;
+    background:lightblue;
+}
+
+.menu{
+    width:100%;
+    background:lightblue;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.menu td{
+    text-align:center;
+    padding:10px;
+    position:relative;
+}
+.menu td:hover a{
+    color:white;
+}
+.menu a{
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    font-size:18px;
+    display:block;
+}
+
+
+.dropdown{
+    position:relative;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:220px;
+    background:lightblue;
+    list-style:none;
+    margin:0;
+    padding:0;
+    z-index:9999;
+}
+.dropdown:hover > .submenu{
+    display:block;
+}
+
+.submenu li a{
+    color:white;
+    padding:10px;
+    display:block;
+}
+.submenu li a:hover{
+    background:#2992ee;
+    color:white;
+    transition:0.3s;
+}
+
+ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+
+input[type="checkbox"]{
+    display:none;
+}
+
+.submenu-title{
+    display:block;
+    padding:10px;
+    color:white;
+    font-weight:bold;
+    background:lightblue;
+    cursor:pointer;
+}
+.submenu-title{
+    transition:0.2s;
+}
+
+.submenu-title:hover{
+    background:#2992ee;
+    color:white;
+}
+.submenu2{
+    display:none;
+    background:#8fc2f5;
+}
+
+
+input:checked + label + .submenu2{
+    display:block;
+}
+
+
+
+.contenido{
+    width:95%;
+    margin:auto;
+    font-size:18px;
+    line-height:1.0;
+    text-align:justify;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0px 4px 15px rgba(0,0,0,0.1);
+}
+
+.titulo{
+    text-align:center;
+    font-family:Georgia, serif;
+    font-size:50px;
+    color:#0066cc;
+    margin-top:20px;
+    text-shadow:2px 2px 5px rgba(0,0,0,0.2);
+}
+
+
+
+.imagen-derecha {
+    float: right;
+    width: 400px;
+    margin-left: 20px;
+    border-radius: 10px;
+}
+
+.tarjetas {
+    width: 100%;
+    margin: auto;
+    display: flex;          
+    justify-content: center; 
+    gap: 30px;              
+    flex-wrap: wrap;       
+}
+
+
+.tarjeta{
+    background:#ddecfc;
+    border:2px solid #ddecfc;
+    border-radius:20px;
+    width:500px;
+    padding:10px;
+    text-align:center;
+}
+
+
+.imagen{
+    width:460px;
+    float:right;
+    margin-left:20px;
+    margin-bottom:10px;
+}
+
+.mapas{
+    width:90%;
+    margin:auto;
+    margin-top:80px;
+    text-align:center;
+}
+
+footer {
+    margin-top: 60px;
+    background: #4db6e2;
+    color: white;
+    text-align: center;
+    padding: 30px;
+    font-size: 20px;
+}
+
+</style>
+
+</head>
+
+<body>
+
+ 
+<div class="header-fijo">
+ <img src="Logotipo 5.jpeg" class="logo">
+
+<div class="linea"></div>
+<br>
+
+<table class="menu">
+<tr>
+
+<td><a href="INICIO.html">Inicio</a></td>
+
+<td class="dropdown">
+
+<a href="QUIENES SOMOS.html">¿Quiénes somos?</a>
+
+<ul class="submenu">
+<li><a href="Mision.html">Misión</a></li>
+<li><a href="vision.html">Vision</a></li>
+</ul>
+
+</td>
+
+</td>
+
+<td class="dropdown">
+
+<a href="Servicios.html">Servicios</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="serv-col">
+<label for="serv-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias colo.html">Urgencias Médicas</a></li>
+<li><a href="Loboratorio colo.html">Laboratorio</a></li>
+<li><a href="Ultrasonido colo.html">Ultrasonido</a></li>
+<li><a href="Quirofanos colo.html">Quirófanos</a></li>
+<li><a href="Imageneologia colo.html">Imagenología</a></li>
+<li><a href="Rayos X colo.html">Rayos X</a></li>
+<li><a href="Toco-cirugia colo.html">Toco-cirugía</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="serv-pue">
+<label for="serv-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias puerto.html">Urgencias Médicas</a></li>
+<li><a href="Hemodialisis puerto.html">Hemodiálisis</a></li>
+<li><a href="Ultrasonido puerto.html">Ultrasonido</a></li>
+<li><a href="Quirofano puerto.html">Quirófanos</a></li>
+<li><a href="Endodoncia puerto.html">Endodoncia</a></li>
+<li><a href="Terapia intenciva puerto.html">Terapia Intensiva</a></li>
+<li><a href="Endoscopia puerto.html">Endoscopia</a></li>
+<li><a href="Rayos x puerto.html">Rayos X</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="ESPECIALIDADES.html">Especialidades</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="esp-col">
+<label for="esp-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general colo.html">Cirugía General</a></li>
+<li><a href="Traumatologia colo.html">Traumatología</a></li>
+<li><a href="Ginecologia colo.html">Ginecología</a></li>
+<li><a href="Pediatria colo.html">Pediatría</a></li>
+<li><a href="Medicina interna colo.html">Medicina Interna</a></li>
+<li><a href="Anesteciologia colo.html">Anestesiología</a></li>
+<li><a href="Otorrinolaringologia colo.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="esp-pue">
+<label for="esp-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general.html">Cirugía General</a></li>
+<li><a href="Taumatologia puerto.html">Traumatología</a></li>
+<li><a href="Ginecologia puerto.html">Ginecología</a></li>
+<li><a href="Pediatria puerto.html">Pediatría</a></li>
+<li><a href="Anesteciologia puerto.html">Anestesiología</a></li>
+<li><a href="Ultrasonografia puerto.html">Ultrasonografía</a></li>
+<li><a href="Medicina interna puerto.html">Medicina Interna</a></li>
+<li><a href="Otorrinolaringologia puerto.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+
+<td class="dropdown">
+
+<a href="UBICACION.html">Ubicación</a>
+
+<ul class="submenu">
+<li><a href="ubicacion colotepec.html">Santa María Colotepec</a></li>
+<li><a href="ubicacion puerto.html">Puerto Escondido</a></li>
+</ul>
+
+</td>
+
+<td><a href="Citas.html">Citas</a></td>
+<td><a href="CONTACTO.html">Contacto</a></td>
+
+</tr>
+</table>
+</div>
+
+
+<h1 class="titulo">Ubicación</h1>
+
+<div class="contenido">
+
+<img src="fondo.jpg" class="imagen-derecha">
+
+<p>
+    El Hospital María de Lourdes cuenta con dos sucursales para brindar mejor atención médica a los pacientes.
+</p>
+
+<p>
+    <b>Sucursal Puerto Escondido:</b> 
+    Se encuentra ubicada en el centro de Puerto Escondido. Esta sucursal permite que las personas de la zona costera puedan recibir atención médica de manera rápida y cercana.
+</p>
+
+<p>
+    <b>Sucursal Colotepec:</b> 
+    Está localizada en Santa María Colotepec y brinda servicio a las comunidades cercanas, facilitando el acceso a servicios médicos sin tener que viajar largas distancias.
+</p>
+
+<p>
+    Ambas sucursales cuentan con instalaciones adecuadas y personal médico capacitado para atender a los pacientes y brindar un servicio de calidad.
+</p>
+
+</div>
+
+
+</div>
+<footer>
+    Hospital María de Lourdes - Puerto Escondido y Colotepec | Atención médica profesional y confiable
+</footer>
+
+</body>
+</html>

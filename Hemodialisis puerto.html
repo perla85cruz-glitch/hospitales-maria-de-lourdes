@@ -1,0 +1,456 @@
+<html>
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Maria de Lourdes</title>
+
+<style>
+
+body {
+    background-color:#f4fafc;
+    margin: 0;
+    padding: 0;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+.header-fijo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #f4fafc;
+}
+
+body{
+    padding-top: 220px; 
+}
+
+.logo{
+    width:100%;
+    height: 130px;
+    object-fit:cover;
+}
+
+.linea{
+    width:100%;
+    height:15px;
+    background:lightblue;
+}
+
+.menu{
+    width:100%;
+    background:lightblue;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.menu td{
+    text-align:center;
+    padding:10px;
+    position:relative;
+}
+.menu td:hover a{
+    color:white;
+}
+
+.menu a{
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    font-size:18px;
+    display:block;
+}
+
+
+.dropdown{
+    position:relative;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:220px;
+    background:lightblue;
+    list-style:none;
+    margin:0;
+    padding:0;
+    z-index:9999;
+}
+.dropdown:hover > .submenu{
+    display:block;
+}
+
+.submenu li a{
+    color:white;
+    padding:10px;
+    display:block;
+}
+.submenu li a:hover{
+    background:#2992ee;
+    color:white;
+    transition:0.3s;
+}
+
+ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+
+input[type="checkbox"]{
+    display:none;
+}
+
+.submenu-title{
+    display:block;
+    padding:10px;
+    color:white;
+    font-weight:bold;
+    background:lightblue;
+    cursor:pointer;
+}
+.submenu-title{
+    transition:0.2s;
+}
+
+.submenu-title:hover{
+    background:#2992ee;
+    color:white;
+}
+.submenu2{
+    display:none;
+    background:#8fc2f5;
+}
+
+
+input:checked + label + .submenu2{
+    display:block;
+}
+
+.titulo{
+    text-align:center;
+    font-family:Georgia, serif;
+    font-size:40px;
+    color:blue;
+}
+
+.contenido {
+    width: 95%;
+    max-width: 1400px; 
+    margin: 0 auto;
+    text-align: justify;
+    font-size: 18px;
+    font-family: Arial, Helvetica, sans-serif;
+    line-height: 1.8;
+}
+
+.img-especialidad{
+    width:220px;
+    height: 200px;
+    float:right;
+    margin-left:20px;
+    border-radius:10px;
+}
+
+.intro{
+    text-align:justify;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:20px;
+    margin-bottom:30px;
+    color:#020202;
+}
+
+.seccion{
+    margin-top:40px;
+}
+
+.seccion h2{
+    text-align:center;
+    color:#0b4fa3;
+    margin-bottom:20px;
+}
+
+.servicios{
+    display:flex;
+    flex-wrap:wrap;
+    gap:30px;
+    justify-content:center;
+}
+
+.servicio{
+    background:#c9def3;
+    padding:20px;
+    border-radius:10px;
+    width:250px;
+    text-align:center; 
+}
+
+b{
+    color: blue;
+    font-family: Georgia, 'Times New Roman', Times, serif;
+    font-size: 20px;
+}
+
+
+*{
+    box-sizing:border-box;
+}
+
+@media(max-width:1024px){
+
+    .contenido{
+        width:95%;
+    }
+
+    .img-especialidad{
+        width:200px;
+    }
+
+    .servicio{
+        width:45%;
+    }
+}
+
+@media(max-width:768px){
+
+    body{
+        padding-top:180px;
+    }
+
+    .menu,
+    .menu tr,
+    .menu td{
+        display:block;
+        width:100%;
+    }
+
+    .menu td{
+        border-bottom:1px solid white;
+    }
+
+    .submenu{
+        position:static;
+    }
+
+    .titulo{
+        font-size:28px;
+    }
+
+    .contenido{
+        font-size:16px;
+        width:95%;
+    }
+
+    .img-especialidad{
+        float:none;
+        display:block;
+        margin:0 auto 20px auto;
+        width:100%;
+    }
+
+    .servicios{
+        flex-direction:column;
+        align-items:center;
+    }
+
+    .servicio{
+        width:90%;
+    }
+}
+
+
+@media(max-width:480px){
+
+    .titulo{
+        font-size:24px;
+    }
+
+    .contenido{
+        font-size:15px;
+    }
+
+    .servicio{
+        width:100%;
+    }
+
+    b{
+        font-size:18px;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header-fijo">
+<img src="Logotipo 5.jpeg" class="logo">
+<div class="linea"></div>
+
+<br>
+<table class="menu">
+<tr>
+
+<td><a href="INICIO.html">Inicio</a></td>
+
+<td class="dropdown">
+
+<a href="QUIENES SOMOS.html">¿Quiénes somos?</a>
+
+<ul class="submenu">
+<li><a href="Mision.html">Misión</a></li>
+<li><a href="vision.html">Vision</a></li>
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="Servicios.html">Servicios</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="serv-col">
+<label for="serv-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias colo.html">Urgencias Médicas</a></li>
+<li><a href="Loboratorio colo.html">Laboratorio</a></li>
+<li><a href="Ultrasonido colo.html">Ultrasonido</a></li>
+<li><a href="Quirofanos colo.html">Quirófanos</a></li>
+<li><a href="Imageneologia colo.html">Imagenología</a></li>
+<li><a href="Rayos X colo.html">Rayos X</a></li>
+<li><a href="Toco-cirugia colo.html">Toco-cirugía</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="serv-pue">
+<label for="serv-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias puerto.html">Urgencias Médicas</a></li>
+<li><a href="Hemodialisis puerto.html">Hemodiálisis</a></li>
+<li><a href="Ultrasonido puerto.html">Ultrasonido</a></li>
+<li><a href="Quirofano puerto.html">Quirófanos</a></li>
+<li><a href="Endodoncia puerto.html">Endodoncia</a></li>
+<li><a href="Terapia intenciva puerto.html">Terapia Intensiva</a></li>
+<li><a href="Endoscopia puerto.html">Endoscopia</a></li>
+<li><a href="Rayos x puerto.html">Rayos X</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="ESPECIALIDADES.html">Especialidades</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="esp-col">
+<label for="esp-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general colo.html">Cirugía General</a></li>
+<li><a href="Traumatologia colo.html">Traumatología</a></li>
+<li><a href="Ginecologia colo.html">Ginecología</a></li>
+<li><a href="Pediatria colo.html">Pediatría</a></li>
+<li><a href="Medicina interna colo.html">Medicina Interna</a></li>
+<li><a href="Anesteciologia colo.html">Anestesiología</a></li>
+<li><a href="Otorrinolaringologia colo.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="esp-pue">
+<label for="esp-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general.html">Cirugía General</a></li>
+<li><a href="Taumatologia puerto.html">Traumatología</a></li>
+<li><a href="Ginecologia puerto.html">Ginecología</a></li>
+<li><a href="Pediatria puerto.html">Pediatría</a></li>
+<li><a href="Anesteciologia puerto.html">Anestesiología</a></li>
+<li><a href="Ultrasonografia puerto.html">Ultrasonografía</a></li>
+<li><a href="Medicina interna puerto.html">Medicina Interna</a></li>
+<li><a href="Otorrinolaringologia puerto.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+</ul>
+</td>
+
+<td class="dropdown">
+
+<a href="UBICACION.html">Ubicación</a>
+
+<ul class="submenu">
+<li><a href="ubicacion colotepec.html">Santa María Colotepec</a></li>
+<li><a href="ubicacion puerto.html">Puerto Escondido</a></li>
+</ul>
+
+</td>
+
+<td><a href="Citas.html">Citas</a></td>
+<td><a href="CONTACTO.html">Contacto</a></td>
+
+</tr>
+</table>
+</div>
+<h1 class="titulo">Hemodialisis
+</h1>
+
+<div class="contenido">
+<img src="Hemodialisis.jpg" class="img-especialidad">
+
+<p class="intro">
+La hemodiálisis es un tratamiento médico que sustituye parcialmente la función de los riñones cuando estos no pueden eliminar adecuadamente los desechos y el exceso de líquidos del organismo.
+<br>Este procedimiento consiste en filtrar la sangre a través de un equipo especializado, que limpia y devuelve la sangre al cuerpo, ayudando a mantener el equilibrio químico y el bienestar del paciente.
+<br><br>
+<div class="seccion">
+<h2>Servicios</h2>
+</div>
+
+<div class="servicios">
+
+<div class="servicio">
+<B>Tratamientos de hemodiálisis programados</B>
+</div>
+
+<div class="servicio">
+<B>Atención a pacientes con insuficiencia renal</B>
+</div>
+
+<div class="servicio">
+<B>Monitoreo continuo durante el procedimiento</B>
+</div>
+<div class="servicio">
+<B>Control de líquidos y electrolitos</B>
+</div>
+
+<div class="servicio">
+<B>Supervisión médica especializada</B>
+</div>
+
+<div class="servicio">
+<B>Manejo de accesos vasculares</B>
+</div>
+
+<div class="servicio">
+<B>Seguimiento del estado del paciente</B>
+</div>
+
+</div>
+<br><br>
+</body>
+</html>

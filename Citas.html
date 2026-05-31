@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital María de Lourdes</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body {
+    background-color:#f4fafc;
+    margin: 0;
+    padding: 0;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+.header-fijo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #f4fafc;
+}
+
+body{
+    padding-top: 220px; 
+}
+
+.logo{
+    width:100%;
+    height: 130px;
+    object-fit:cover;
+}
+
+.linea{
+    width:100%;
+    height:15px;
+    background:lightblue;
+}
+
+.menu{
+    width:100%;
+    background:lightblue;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.menu td{
+    text-align:center;
+    padding:10px;
+    position:relative;
+}
+.menu td:hover a{
+    color:white;
+}
+
+.menu a{
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    font-size:18px;
+    display:block;
+}
+
+
+.dropdown{
+    position:relative;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:220px;
+    background:lightblue;
+    list-style:none;
+    margin:0;
+    padding:0;
+    z-index:9999;
+}
+.dropdown:hover > .submenu{
+    display:block;
+}
+
+.submenu li a{
+    color:white;
+    padding:10px;
+    display:block;
+}
+.submenu li a:hover{
+    background:#2992ee;
+    color:white;
+    transition:0.3s;
+}
+
+ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+
+input[type="checkbox"]{
+    display:none;
+}
+
+.submenu-title{
+    display:block;
+    padding:10px;
+    color:white;
+    font-weight:bold;
+    background:lightblue;
+    cursor:pointer;
+}
+.submenu-title{
+    transition:0.2s;
+}
+
+.submenu-title:hover{
+    background:#2992ee;
+    color:white;
+}
+.submenu2{
+    display:none;
+    background:#8fc2f5;
+}
+
+
+input:checked + label + .submenu2{
+    display:block;
+}
+
+
+/* TITULO */
+
+.titulo{
+    text-align:center;
+    color:blue;
+    font-size:40px;
+    margin:40px 10px;
+}
+
+/* FORMULARIO */
+
+.formulario{
+    width:60%;
+    margin:auto;
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    border:2px solid lightblue;
+    box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+}
+
+label{
+    display:block;
+    margin-top:15px;
+    font-weight:bold;
+    font-size:18px;
+}
+
+input,
+select,
+textarea{
+    width:100%;
+    padding:12px;
+    margin-top:5px;
+    border:1px solid #aaa;
+    border-radius:8px;
+    font-size:15px;
+}
+
+textarea{
+    height:100px;
+    resize:none;
+}
+
+.boton{
+    width:100%;
+    margin-top:25px;
+    padding:15px;
+    background:lightblue;
+    border:2px solid blue;
+    border-radius:10px;
+    font-size:18px;
+    font-weight:bold;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+.boton:hover{
+    background:#8fc2f5;
+}
+
+/* NOTA */
+
+.nota{
+    text-align:center;
+    margin-top:20px;
+}
+
+/* FOOTER */
+
+footer{
+    margin-top:50px;
+    background:#4db6e2;
+    color:white;
+    text-align:center;
+    padding:30px;
+    font-size:20px;
+}
+
+/* RESPONSIVE */
+
+@media(max-width:768px){
+
+    body{
+        padding-top:150px;
+    }
+
+    .menu,
+    .menu tr,
+    .menu td{
+        display:block;
+        width:100%;
+    }
+
+    .submenu{
+        position:static;
+        width:100%;
+    }
+
+    .formulario{
+        width:92%;
+        padding:20px;
+    }
+
+    .titulo{
+        font-size:30px;
+    }
+
+}
+
+</style>
+
+</head>
+
+<body>
+<div class="header-fijo">
+<img src="Logotipo 5.jpeg" class="logo">
+<div class="linea"></div>
+
+<br>
+<table class="menu">
+<tr>
+
+<td><a href="INICIO.html">Inicio</a></td>
+
+<td class="dropdown">
+
+<a href="QUIENES SOMOS.html">¿Quiénes somos?</a>
+
+<ul class="submenu">
+<li><a href="Mision.html">Misión</a></li>
+<li><a href="vision.html">Vision</a></li>
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="Servicios.html">Servicios</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="serv-col">
+<label for="serv-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias colo.html">Urgencias Médicas</a></li>
+<li><a href="Loboratorio colo.html">Laboratorio</a></li>
+<li><a href="Ultrasonido colo.html">Ultrasonido</a></li>
+<li><a href="Quirofanos colo.html">Quirófanos</a></li>
+<li><a href="Imageneologia colo.html">Imagenología</a></li>
+<li><a href="Rayos X colo.html">Rayos X</a></li>
+<li><a href="Toco-cirugia colo.html">Toco-cirugía</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="serv-pue">
+<label for="serv-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias puerto.html">Urgencias Médicas</a></li>
+<li><a href="Hemodialisis puerto.html">Hemodiálisis</a></li>
+<li><a href="Ultrasonido puerto.html">Ultrasonido</a></li>
+<li><a href="Quirofano puerto.html">Quirófanos</a></li>
+<li><a href="Endodoncia puerto.html">Endodoncia</a></li>
+<li><a href="Terapia intenciva puerto.html">Terapia Intensiva</a></li>
+<li><a href="Endoscopia puerto.html">Endoscopia</a></li>
+<li><a href="Rayos x puerto.html">Rayos X</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="ESPECIALIDADES.html">Especialidades</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="esp-col">
+<label for="esp-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general colo.html">Cirugía General</a></li>
+<li><a href="Traumatologia colo.html">Traumatología</a></li>
+<li><a href="Ginecologia colo.html">Ginecología</a></li>
+<li><a href="Pediatria colo.html">Pediatría</a></li>
+<li><a href="Medicina interna colo.html">Medicina Interna</a></li>
+<li><a href="Anesteciologia colo.html">Anestesiología</a></li>
+<li><a href="Otorrinolaringologia colo.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="esp-pue">
+<label for="esp-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general.html">Cirugía General</a></li>
+<li><a href="Taumatologia puerto.html">Traumatología</a></li>
+<li><a href="Ginecologia puerto.html">Ginecología</a></li>
+<li><a href="Pediatria puerto.html">Pediatría</a></li>
+<li><a href="Anesteciologia puerto.html">Anestesiología</a></li>
+<li><a href="Ultrasonografia puerto.html">Ultrasonografía</a></li>
+<li><a href="Medicina interna puerto.html">Medicina Interna</a></li>
+<li><a href="Otorrinolaringologia puerto.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+</ul>
+</td>
+
+<td class="dropdown">
+
+<a href="UBICACION.html">Ubicación</a>
+
+<ul class="submenu">
+<li><a href="ubicacion colotepec.html">Santa María Colotepec</a></li>
+<li><a href="ubicacion puerto.html">Puerto Escondido</a></li>
+</ul>
+
+</td>
+
+<td><a href="Citas.html">Citas</a></td>
+<td><a href="CONTACTO.html">Contacto</a></td>
+
+</tr>
+</table>
+</div>
+<h1 class="titulo">
+Solicitud de Citas Médicas
+</h1>
+
+<div class="formulario">
+
+<form id="formularioCitas">
+
+<label>Nombre completo</label>
+<input type="text" name="Nombre Completo" required>
+
+<label>Teléfono</label>
+<input type="tel" name="Telefono" required>
+
+<label>Correo electrónico</label>
+<input type="email" name="Correo Electronico" required>
+
+<label>Sucursal</label>
+
+<select name="Sucursal">
+
+<option>Santa María Colotepec</option>
+<option>Puerto Escondido</option>
+
+</select>
+
+<label>Especialidad</label>
+
+<select name="Especialidad">
+
+<option>Medicina General</option>
+<option>Pediatría</option>
+<option>Ginecología</option>
+<option>Traumatología</option>
+
+</select>
+
+<label>Fecha de cita</label>
+<input type="date" name="Fecha de Cita" required>
+
+<label>Hora preferida</label>
+<input type="time" name="Hora Preferida" required>
+
+<label>Motivo de consulta</label>
+<textarea name="Motivo de Consulta"></textarea>
+
+<button type="submit" class="boton">
+Solicitar Cita
+</button>
+
+</form>
+
+<div class="nota">
+⚠ En caso de emergencia acude directamente al hospital
+</div>
+
+</div>
+
+<footer>
+Hospital María de Lourdes - Atención médica profesional y confiable
+</footer>
+
+<script>
+
+document.getElementById("formularioCitas").addEventListener("submit", function(event){
+
+    event.preventDefault();
+
+    let nombre = document.querySelector('input[name="Nombre Completo"]').value;
+
+    let telefono = document.querySelector('input[name="Telefono"]').value;
+
+    let correo = document.querySelector('input[name="Correo Electronico"]').value;
+
+    let sucursal = document.querySelector('select[name="Sucursal"]').value;
+
+    let especialidad = document.querySelector('select[name="Especialidad"]').value;
+
+    let fecha = document.querySelector('input[name="Fecha de Cita"]').value;
+
+    let hora = document.querySelector('input[name="Hora Preferida"]').value;
+
+    let motivo = document.querySelector('textarea[name="Motivo de Consulta"]').value;
+
+    /* FOLIO */
+
+    let folio = "CITA-" + Math.floor(Math.random() * 100000);
+
+    /* MENSAJE WHATSAPP */
+
+    let mensaje =
+    "📋 NUEVA CITA MÉDICA %0A%0A" +
+
+    "🆔 Folio: " + folio + "%0A" +
+
+    "👤 Nombre: " + nombre + "%0A" +
+
+    "📞 Teléfono: " + telefono + "%0A" +
+
+    "📧 Correo: " + correo + "%0A" +
+
+    "🏥 Sucursal: " + sucursal + "%0A" +
+
+    "🩺 Especialidad: " + especialidad + "%0A" +
+
+    "📅 Fecha: " + fecha + "%0A" +
+
+    "⏰ Hora: " + hora + "%0A" +
+
+    "📝 Motivo: " + motivo;
+
+    /* TU NUMERO */
+
+    let numeroWhatsApp = "529542043198";
+
+    let url = "https://wa.me/" + numeroWhatsApp + "?text=" + mensaje;
+
+    /* RECIBO */
+
+    let recibo = `
+
+    <div class="recibo" style="
+        background:white;
+        padding:30px;
+        border-radius:20px;
+        border:3px solid #4db6e2;
+        box-shadow:0px 5px 15px rgba(0,0,0,0.2);
+        font-family:Arial;
+        margin-top:20px;
+    ">
+
+    <div style="text-align:center;">
+
+
+    <h2 style="
+        color:#0066cc;
+        margin-top:15px;
+    ">
+    ✅ RECIBO DE CITA MÉDICA
+    </h2>
+
+    </div>
+
+    <hr>
+
+    <p><b>🆔 Folio:</b> ${folio}</p>
+
+    <p><b>👤 Paciente:</b> ${nombre}</p>
+
+    <p><b>📞 Teléfono:</b> ${telefono}</p>
+
+    <p><b>📧 Correo:</b> ${correo}</p>
+
+    <p><b>🏥 Sucursal:</b> ${sucursal}</p>
+
+    <p><b>🩺 Especialidad:</b> ${especialidad}</p>
+
+    <p><b>📅 Fecha:</b> ${fecha}</p>
+
+    <p><b>⏰ Hora:</b> ${hora}</p>
+
+    <p><b>📝 Motivo:</b> ${motivo}</p>
+
+    <hr>
+
+    <p style="
+        text-align:center;
+        color:green;
+        font-weight:bold;
+        font-size:18px;
+    ">
+    Hospital María de Lourdes
+    </p>
+
+    <!-- BOTON PDF -->
+
+    <button onclick="descargarPDF()" style="
+        width:100%;
+        padding:14px;
+        background:#2992ee;
+        color:white;
+        border:none;
+        border-radius:10px;
+        font-size:17px;
+        cursor:pointer;
+        margin-top:20px;
+        font-weight:bold;
+    ">
+    📄 Descargar Recibo PDF
+    </button>
+
+    <!-- BOTON REGRESAR -->
+
+    <button onclick="regresarFormulario()" style="
+        width:100%;
+        padding:14px;
+        background:#28a745;
+        color:white;
+        border:none;
+        border-radius:10px;
+        font-size:17px;
+        cursor:pointer;
+        margin-top:15px;
+        font-weight:bold;
+    ">
+    ↩ Regresar al Formulario
+    </button>
+
+    </div>
+
+    `;
+
+    document.querySelector(".formulario").innerHTML = recibo;
+
+    /* ABRIR WHATSAPP */
+
+    setTimeout(function(){
+
+        window.open(url, "_blank");
+
+    }, 1000);
+
+});
+
+/* DESCARGAR PDF */
+
+function descargarPDF(){
+
+    let contenido = document.querySelector(".recibo").innerHTML;
+
+    let ventana = window.open('', '', 'width=800,height=700');
+
+    ventana.document.write(`
+
+    <html>
+
+    <head>
+
+    <title>Recibo de Cita</title>
+
+    <style>
+
+    body{
+        font-family:Arial;
+        padding:30px;
+        background:white;
+    }
+
+    .recibo-print{
+        border:3px solid #2992ee;
+        border-radius:20px;
+        padding:30px;
+    }
+
+    h2{
+        text-align:center;
+        color:#0066cc;
+    }
+
+    p{
+        font-size:18px;
+        margin:12px 0;
+    }
+
+    button{
+        display:none;
+    }
+
+    </style>
+
+    </head>
+
+    <body>
+
+    <div class="recibo-print">
+
+    ${contenido}
+
+    </div>
+
+    </body>
+
+    </html>
+
+    `);
+
+    ventana.document.close();
+
+    ventana.print();
+
+}
+
+/* REGRESAR AL FORMULARIO */
+
+function regresarFormulario(){
+
+    location.reload();
+
+}
+
+</script>
+

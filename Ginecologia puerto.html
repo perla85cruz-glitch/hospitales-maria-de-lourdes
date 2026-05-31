@@ -1,0 +1,499 @@
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Hospital Maria de Lourdes</title>
+
+<style>
+
+body {
+    background-color:#f4fafc;
+    margin: 0;
+    padding: 0;
+    font-family: "Arial Narrow", Arial, sans-serif;
+}
+.header-fijo{
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    z-index: 9999;
+    background: #f4fafc;
+}
+
+body{
+    padding-top: 220px; 
+}
+
+.logo{
+    width:100%;
+    height: 130px;
+    object-fit:cover;
+}
+
+.linea{
+    width:100%;
+    height:15px;
+    background:lightblue;
+}
+
+.menu{
+    width:100%;
+    background:lightblue;
+    border-collapse:collapse;
+    table-layout:fixed;
+}
+
+.menu td{
+    text-align:center;
+    padding:10px;
+    position:relative;
+}
+.menu td:hover a{
+    color:white;
+}
+
+.menu a{
+    text-decoration:none;
+    color:black;
+    font-weight:bold;
+    font-size:18px;
+    display:block;
+}
+
+
+.dropdown{
+    position:relative;
+}
+
+.submenu{
+    display:none;
+    position:absolute;
+    top:100%;
+    left:0;
+    width:220px;
+    background:lightblue;
+    list-style:none;
+    margin:0;
+    padding:0;
+    z-index:9999;
+}
+.dropdown:hover > .submenu{
+    display:block;
+}
+
+.submenu li a{
+    color:white;
+    padding:10px;
+    display:block;
+}
+.submenu li a:hover{
+    background:#2992ee;
+    color:white;
+    transition:0.3s;
+}
+
+ul{
+    list-style:none;
+    margin:0;
+    padding:0;
+}
+
+
+input[type="checkbox"]{
+    display:none;
+}
+
+.submenu-title{
+    display:block;
+    padding:10px;
+    color:white;
+    font-weight:bold;
+    background:lightblue;
+    cursor:pointer;
+}
+.submenu-title{
+    transition:0.2s;
+}
+
+.submenu-title:hover{
+    background:#2992ee;
+    color:white;
+}
+.submenu2{
+    display:none;
+    background:#8fc2f5;
+}
+
+
+input:checked + label + .submenu2{
+    display:block;
+}
+
+
+.titulo{
+    text-align:center;
+    font-family:Georgia, serif;
+    font-size:50px;
+    color:blue;
+}
+.contenido {
+    width: 95%;
+    max-width: 1400px; 
+    margin: 0 auto;
+    text-align: justify;
+    font-size: 18px;
+    font-family: "Arial Narrow", Arial, sans-serif;
+    line-height: 1.8;
+}
+.img-especialidad{
+    width:280px;
+    float:right;
+    margin-left:20px;
+    border-radius:10px;
+}
+.intro{
+    text-align:justify;
+    font-family: Arial, Helvetica, sans-serif;
+    font-size:20px;
+    margin-bottom:30px;
+    color:#020202;
+}
+
+.seccion{
+    margin-top:40px;
+}
+
+.seccion h2{
+    text-align:center;
+    color:#0b4fa3;
+    margin-bottom:20px;
+}
+
+.cards{
+    display:flex;
+    flex-wrap:wrap;
+    justify-content:center;
+    gap:15px;
+}
+
+.card{
+    background:white;
+    padding:15px 25px;
+    border-radius:10px;
+    box-shadow:0 4px 10px rgba(0,0,0,0.1);
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.card:hover{
+    transform:scale(1.05);
+    background:#e3f2fd;
+}
+
+.doctores{
+    display:flex;
+    justify-content:center;
+    flex-wrap:wrap;
+    gap:25px;
+}
+
+.doctor{
+    background:white;
+    border-radius:15px;
+    padding:20px;
+    width:220px;
+    text-align:center;
+    box-shadow:0 6px 15px rgba(0,0,0,0.15);
+    transition:0.3s;
+}
+
+.doctor:hover{
+    transform:translateY(-5px);
+}
+
+
+.doctor h3{
+    margin:10px 0 5px 0;
+    color:#0b4fa3;
+}
+
+.doctor p{
+    margin:0;
+    font-size:14px;
+}
+
+.doctor span{
+    font-size:12px;
+    color:gray;
+}
+
+@media(max-width:1024px){
+
+    .contenido{
+        width: 92%;
+        font-size: 17px;
+    }
+
+    .img-especialidad{
+        width: 260px;
+    }
+
+    .titulo{
+        font-size: 42px;
+    }
+}
+
+
+@media(max-width:768px){
+
+    .contenido{
+        width: 90%;
+        font-size: 16px;
+    }
+
+    .img-especialidad{
+        float: none;
+        display: block;
+        margin: 20px auto;
+        width: 90%;
+        max-width: 350px;
+    }
+
+    .titulo{
+        font-size: 34px;
+    }
+
+    .menu td{
+        display: block;
+        width: 100%;
+    }
+
+    .menu{
+        display: block;
+    }
+
+    .doctor{
+        width: 80%;
+    }
+}
+
+@media(max-width:480px){
+
+    .titulo{
+        font-size: 26px;
+    }
+
+    .contenido{
+        font-size: 15px;
+    }
+
+    .card{
+        width: 90%;
+    }
+
+    .doctor{
+        width: 90%;
+    }
+
+    .img-especialidad{
+        width: 95%;
+    }
+}
+
+</style>
+
+</head>
+
+<body>
+
+<div class="header-fijo">
+ <img src="Logotipo 5.jpeg" class="logo">
+
+<div class="linea"></div>
+<br>
+
+<table class="menu">
+<tr>
+
+<td><a href="INICIO.html">Inicio</a></td>
+
+<td class="dropdown">
+
+<a href="QUIENES SOMOS.html">¿Quiénes somos?</a>
+
+<ul class="submenu">
+<li><a href="Mision.html">Misión</a></li>
+<li><a href="vision.html">Vision</a></li>
+</ul>
+
+</td>
+
+</td>
+
+<td class="dropdown">
+
+<a href="Servicios.html">Servicios</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="serv-col">
+<label for="serv-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias colo.html">Urgencias Médicas</a></li>
+<li><a href="Loboratorio colo.html">Laboratorio</a></li>
+<li><a href="Ultrasonido colo.html">Ultrasonido</a></li>
+<li><a href="Quirofanos colo.html">Quirófanos</a></li>
+<li><a href="Imageneologia colo.html">Imagenología</a></li>
+<li><a href="Rayos X colo.html">Rayos X</a></li>
+<li><a href="Toco-cirugia colo.html">Toco-cirugía</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="serv-pue">
+<label for="serv-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Urgencias puerto.html">Urgencias Médicas</a></li>
+<li><a href="Hemodialisis puerto.html">Hemodiálisis</a></li>
+<li><a href="Ultrasonido puerto.html">Ultrasonido</a></li>
+<li><a href="Quirofano puerto.html">Quirófanos</a></li>
+<li><a href="Endodoncia puerto.html">Endodoncia</a></li>
+<li><a href="Terapia intenciva puerto.html">Terapia Intensiva</a></li>
+<li><a href="Endoscopia puerto.html">Endoscopia</a></li>
+<li><a href="Rayos x puerto.html">Rayos X</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+<td class="dropdown">
+
+<a href="ESPECIALIDADES.html">Especialidades</a>
+
+<ul class="submenu">
+
+<li>
+<input type="checkbox" id="esp-col">
+<label for="esp-col" class="submenu-title">Santa María Colotepec</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general colo.html">Cirugía General</a></li>
+<li><a href="Traumatologia colo.html">Traumatología</a></li>
+<li><a href="Ginecologia colo.html">Ginecología</a></li>
+<li><a href="Pediatria colo.html">Pediatría</a></li>
+<li><a href="Medicina interna colo.html">Medicina Interna</a></li>
+<li><a href="Anesteciologia colo.html">Anestesiología</a></li>
+<li><a href="Otorrinolaringologia colo.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+<li>
+<input type="checkbox" id="esp-pue">
+<label for="esp-pue" class="submenu-title">Puerto Escondido</label>
+
+<ul class="submenu2">
+<li><a href="Cirugia general.html">Cirugía General</a></li>
+<li><a href="Taumatologia puerto.html">Traumatología</a></li>
+<li><a href="Ginecologia puerto.html">Ginecología</a></li>
+<li><a href="Pediatria puerto.html">Pediatría</a></li>
+<li><a href="Anesteciologia puerto.html">Anestesiología</a></li>
+<li><a href="Ultrasonografia puerto.html">Ultrasonografía</a></li>
+<li><a href="Medicina interna puerto.html">Medicina Interna</a></li>
+<li><a href="Otorrinolaringologia puerto.html">Otorrinolaringología</a></li>
+</ul>
+</li>
+
+</ul>
+
+</td>
+
+
+<td class="dropdown">
+
+<a href="UBICACION.html">Ubicación</a>
+
+<ul class="submenu">
+<li><a href="ubicacion colotepec.html">Santa María Colotepec</a></li>
+<li><a href="ubicacion puerto.html">Puerto Escondido</a></li>
+</ul>
+
+</td>
+
+<td><a href="Citas.html">Citas</a></td>
+<td><a href="CONTACTO.html">Contacto</a></td>
+
+</tr>
+</table>
+</div>
+<h1 class="titulo">Ginecología</h1>
+
+<div class="contenido">
+<img src="Ginecologia.jpg" class="img-especialidad">
+
+<p class="intro">
+La Ginecología es una especialidad médica enfocada en la prevención, diagnóstico y tratamiento de las enfermedades del sistema reproductor femenino. Atiende órganos como el útero, ovarios, trompas de Falopio, vagina y mamas, acompañando a la mujer en todas las etapas de su vida.
+
+En el Hospital María de Lourdes contamos con especialistas altamente capacitados que brindan atención integral, enfocada no solo en tratar enfermedades, sino también en la prevención, el bienestar y la detección oportuna de cualquier alteración, utilizando tecnología moderna y procedimientos seguros.
+</p>
+<div class="seccion">
+<h2>¿Qué atendemos?</h2>
+<div class="cards">
+
+<div class="card">Alteraciones del ciclo menstrual</div>
+<div class="card">Infecciones vaginales</div>
+<div class="card">Síndrome de ovario poliquístico</div>
+<div class="card">Endometriosis</div>
+<div class="card">Control ginecológico</div>
+<div class="card"> planificación familiar</div>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>Procedimientos</h2>
+<div class="cards">
+
+<div class="card">Papanicolaou (Pap)</div>
+<div class="card">Colposcopía</div>
+<div class="card">Ultrasonido ginecológico</div>
+<div class="card">Colocación de DIU </div>
+<div class="card">Biopsias</div>
+<div class="card">Laparoscopía</div>
+<div class="card">Histerectomía</div>
+
+</div>
+</div>
+
+<div class="seccion">
+<h2>Especialistas</h2>
+
+<div class="doctores">
+
+<div class="doctor">
+<h3>Dr. José Rivera Valdez</h3>
+<p> Ginecologo</p>
+</div>
+<div class="doctor">
+<h3>Dra. Evelin Facio</h3>
+<p>Ginecologo</p>
+</div>
+
+
+
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+</body>
+</html>
